@@ -145,43 +145,6 @@ python skills/ppt-cn/scripts/scan.py 你的文件.pptx
 
 ---
 
-## 上架 DSH 插件市场（维护者看）
-
-市场是 [dsh-m](https://github.com/iasiv5/dsh-m)，但**投稿不是投给它**——它的社区目录来自 [awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin)，一个插件一个 YAML。
-
-三步，缺一步就搜不到：
-
-**1. 仓库准备**（一次性）
-
-- GitHub 仓库的 About → Topics 加上 **`dsh-plugin`**（CI 会查，没有直接挡）
-- 仓库存在满 1 天再投（CI 自动查）
-- `icon-180.png` 要是 GitHub 托管的位图，别用 SVG 别用第三方图床
-- 根目录的 `screenshots.json` 里列的图都得真实存在
-
-**2. 发版**（两条路市场都吃）
-
-```bash
-# A. npm：市场条目 source=npm，装时装最新精确版
-npm publish --access public
-
-# B. 只发 GitHub：市场条目 source=github，装时锁 commit SHA
-git tag v0.1.0 && git push origin v0.1.0
-```
-
-不发 npm 也能收录，只是市场里没有下载量数字。
-
-**3. 提收录 PR**
-
-`docs/awesome-dsh-plugin/USERNAME__ppt-cn.yml` 已经备好了，把 `<你的GitHub用户名>` 换掉，然后：
-
-- 文件放进 awesome-dsh-plugin 的 `data/plugins/`，名字必须是 `<owner>__<repo>.yml`
-- 一个 PR 只加这一个文件（每个 PR 最多 3 条）
-- 描述会被维护者对着代码核，别写营销词
-
-合并后 dsh-m 下次同步就能搜到。**别拿市场页面判断发布成不成功**——PR 合并、目录重建都有延迟，以 `npm view dsh-ppt-cn version` 为准。
-
----
-
 ## 这份东西的边界
 
 - **只管中文 PPT。** 英文 PPT 的"AI 味"是另一套特征（`delve into`、`In today's fast-paced world`、三段式排比），这里没收。
