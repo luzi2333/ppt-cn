@@ -1,0 +1,48 @@
+{
+  "name": "dsh-ppt-cn",
+  "version": "0.1.0",
+  "description": "做中文 PPT 时别写成 AI 那种腔：把一份「人味」规矩随包装进 DSH，含主题选择、designed-slide 用法、13 条语言黑名单和一个成品扫描器。产出物是真实的 .pptx，不是网页 PPT。",
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "skills",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE",
+    "icon.png",
+    "docs/screenshots"
+  ],
+  "icon": "./icon.png",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "dsh",
+    "skills",
+    "ppt",
+    "pptx",
+    "chinese",
+    "powerpoint",
+    "ai-flavor"
+  ],
+  "author": "<你的名字>",
+  "homepage": "https://github.com/<你的名字>/ppt-cn",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/<你的名字>/ppt-cn.git"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "license": "MIT"
+}

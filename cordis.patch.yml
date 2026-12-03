@@ -1,0 +1,4 @@
+# ppt-cn：Host 半边。浏览器半边没有——这个插件只提供 skill，不带界面。
+- insert:
+    - id: ppt-cn
+      name: 'dsh-ppt-cn'

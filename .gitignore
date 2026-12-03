@@ -1,0 +1,22 @@
+# OS
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# 临时产物
+*.pptx
+*.pdf
+~$*.pptx
+!docs/**/*.pptx
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
