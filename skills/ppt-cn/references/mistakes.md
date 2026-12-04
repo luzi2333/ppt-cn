@@ -118,6 +118,24 @@
 
 ---
 
+## 十、只改页面，不改讲稿
+
+**现象**：给一份答辩稿去 AI 味，14 页的标题、卡片、callout 全部改干净，扫描器 L1/L2/句式全零。但每页的**备注（notes）一个字没动**——p10 的讲稿还写着「AI 擅长发散不擅长收敛；它缺的不是知识是坐标」，p14 还留着「AI 会给你一份很好的清单，但它不会替你走路」，p5 还写着「它把整座城横着切了一刀」。
+
+**我当时怎么想的**：`set_text` 改的是页面上看得见的字，任务就是"改文案"。
+
+**错在哪**：PPT 有两套文本，`shapes[].text` 和 `notes_slide`。观众**听到的是讲稿，看到的才是页面**。页面干净、讲稿还是 AI 腔，等于没改——而且更糟：页面和讲稿互相打架，念的时候会卡。
+
+**判据**：改任何一句文案，问一句"这句在不在备注里"。收尾时跑一遍 `scan.py` 之外，单独把 notes 导出来从头读一遍：
+```python
+from pptx import Presentation
+p = Presentation(path)
+for i, s in enumerate(p.slides, 1):
+    print(i, s.notes_slide.notes_text_frame.text if s.has_notes_slide else '')
+```
+
+---
+
 ## 总的一条
 
 **"去 AI 味"的默认动作不能是"删"，得是"换成真的"。**
